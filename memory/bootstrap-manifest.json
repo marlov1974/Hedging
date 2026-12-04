@@ -9,10 +9,11 @@
     "memory/06-risk-journal-and-events.md",
     "memory/07-settlement-product-migration.md",
     "memory/08-open-questions.md",
+    "memory/09-modern-classic-market-representations.md",
     "requirements/README.md",
     "requirements/packages/P0001-bootstrap-cleanup.md",
     "memory/2026-06-23-canonical-hedging-model-session-summary.md",
     "memory/2026-09-07-resource-hedging-design-handover.md"
   ],
-  "precedence": "Newer focused numbered memory files take precedence over the June historical snapshot. The September handover adds explicit resource-level placement and lifecycle decisions; unresolved intersections with existing component/settlement rules must be resolved explicitly before implementation."
+  "precedence": "Newer focused numbered memory files take precedence over the June historical snapshot. memory/09 explicitly reconciles the Modern/Classic shorthand with the inspected canonical and projected model specifications. The September handover adds resource-level placement and lifecycle decisions; unresolved intersections with existing component/settlement rules must be resolved explicitly before implementation."
 }
