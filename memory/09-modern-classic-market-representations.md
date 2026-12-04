@@ -3,121 +3,74 @@
 This note preserves the concrete naming and mapping discussion around `modern.*`, `classic.*` and market-facing representations. It complements the broader three-layer architecture in `memory/04-domain-architecture.md` and the B2B component rules in `memory/05-b2b-product-components.md`.
 
 Status labels:
-- **VERIFIED IN REPOSITORY**: explicitly present in inspected model documentation.
-- **CURRENT DESIGN DIRECTION**: established in the design discussion, but not necessarily the final persisted schema.
+- **CURRENT DESIGN DECISION**: latest user direction for target design.
+- **VERIFIED LEGACY/PROTOTYPE REPOSITORY BEHAVIOR**: present in inspected repository documentation, but may be superseded by newer target-design decisions.
 - **OPEN**: requires an explicit future decision before implementation.
 
-## 1. Three representation layers — CURRENT DESIGN DIRECTION
+## 1. Three representation layers — CURRENT DESIGN DECISION
 
 Always distinguish:
 
 1. **Market representation** — what is sent to market / market-access party.
-2. **Internal representation** — the economic/operational truth needed for portfolio management, product changes, follow-up, settlement and invoicing.
-3. **Customer representation** — what the customer sees in transactions, reports, offers and invoices.
+2. **Modern representation** — the internal/customer-side source representation used for portfolio handling, product changes, follow-up, settlement and invoicing.
+3. **Classic representation** — a compatibility/customer projection derived from the source representations where legacy Peak/Offpeak semantics are required.
 
-These layers must be connected by explicit mappings but must not be forced to use the same component names or shapes.
-
-A recurring source of legacy complexity has been treating the customer-facing Peak/Offpeak view as if it were the internal economic truth.
-
-## 2. Modern customer projection — VERIFIED IN REPOSITORY
-
-The inspected projected-model specification defines these exact Modern projected component names:
+The latest design direction is therefore:
 
 ```text
-modern.base.sys
-modern.base.epad
-modern.peak.sys
-modern.peak.epad
+Modern = source
+Market = source
+Classic = projection
 ```
 
-Modern is a projection/read model from canonical component rows. It is not currently defined as the persisted source-of-truth component vocabulary.
+Classic must not become an independent economic truth.
 
-Repository rule:
+Market and Modern are different source legs because they represent different obligations:
+- Market = aggregate/executable market commitment.
+- Modern = customer/resource-side economic commitment.
 
-```text
-canonical_value = base_value + peak_value
-projected_value = modern_base_value + modern_peak_value
-```
+They are linked by the same call-off / business event but must not be forced into the same shape.
 
-Modern base price is carried from the canonical base component by dimension. Modern peak price is residual so total canonical value is preserved after projection.
+## 2. Two-leg source model — CURRENT DESIGN DECISION
 
-Negative Modern Peak MW is valid where required to preserve the economics.
+The design should be understood as two source legs:
 
-## 3. Canonical component rows — VERIFIED IN REPOSITORY
+### Modern leg
+The customer/resource-side source representation.
 
-The inspected canonical model currently uses:
+It is needed for:
+- customer economics;
+- product component ownership;
+- portfolio follow-up;
+- product migration;
+- settlement and invoicing;
+- resource/legal-entity attribution;
+- q-factor / v-term related business state.
 
-```text
-allocation.peak.sys
-allocation.peak.epad
-base.sys
-base.epad
-peak.sys
-peak.epad
-```
+### Market leg
+The market-facing source representation.
 
-The canonical base rows represent the flat monthly hedge. The canonical peak rows represent the positive or negative peak component relative to that flat base.
+It is needed for:
+- external or market-access execution;
+- aggregate hedge commitment;
+- market blocks / tradable structures;
+- portfolio-level market position.
 
-Conceptually:
+### Classic
+Classic is reconstructed/projected from the source legs, primarily from Modern plus the information needed to preserve the same economics.
 
-```text
-base_mw = forecast_mwh * hedge_pct / total_h
-allocation_peak_mw = forecast_mwh * hedge_pct * peak_pct / peak_h
-peak_mw = allocation_peak_mw - base_mw
-```
+Do not create a third independently maintained Classic obligation.
 
-The split `allocation.peak.sys` and `allocation.peak.epad` rows are allocation/helper rows. They use peak-hour basis, normally carry the same MW, have zero price and do not create extra physical customer volume. They must not be double-counted.
+## 3. Modern component naming — CURRENT DESIGN DECISION
 
-Deprecated historical aliases include:
-
-```text
-peak.modern.sys -> peak.sys
-peak.modern.epad -> peak.epad
-peak.premium.sys -> peak.sys
-peak.premium.epad -> peak.epad
-```
-
-## 4. Classic projection — VERIFIED IN REPOSITORY
-
-Classic is a derived customer view, not a third independent economic obligation.
-
-It presents the canonical economics as Peak and Offpeak rows.
-
-The repository rule anchors Offpeak to canonical base price and gives Peak the residual price required to preserve total value:
-
-```text
-ClassicOffpeakPrice = CanonicalBasePrice
-
-ClassicPeakPrice =
-  (CanonicalTotalValue
-   - ClassicOffpeakMWh * ClassicOffpeakPrice)
-  / ClassicPeakMWh
-```
-
-Therefore:
-
-```text
-ClassicOffpeakValue + ClassicPeakValue
-= CanonicalTotalValue
-```
-
-Classic projected prices are presentation prices, not original market transaction prices.
-
-## 5. Short-form naming discussed in chat — CURRENT DESIGN DIRECTION
-
-During design discussion we used the shorthand:
+The working Modern vocabulary discussed is:
 
 ```text
 modern.base
 modern.peak
-classic.offpeak
-classic.peak
-market.base
 ```
 
-This shorthand is useful for reasoning about the layers, but it must not be mistaken for the exact persisted component schema.
-
-Where Sys/EPAD decomposition matters, the more precise Modern form is:
+Where Sys/EPAD decomposition matters, the more precise form can be:
 
 ```text
 modern.base.sys
@@ -126,70 +79,140 @@ modern.peak.sys
 modern.peak.epad
 ```
 
-The shorthand `modern.base` / `modern.peak` can therefore be understood as conceptual groupings over the Sys and EPAD dimensions unless/until a later design explicitly changes the persisted model.
+The exact final persisted class names remain subject to implementation design, but the important semantic decision is that Modern is a source representation, not merely a read-only projection.
 
-## 6. Market representation — CURRENT DESIGN DIRECTION / OPEN
+## 4. Classic projection — CURRENT DESIGN DECISION
 
-The market side should be allowed to use the structure needed for executable hedging: base blocks, peak blocks, profile/base-equivalent trades, synthetic products or other market-access forms.
+The shorthand Classic vocabulary is:
 
-The shorthand `market.base` was used in discussion to emphasize that the market representation is separate from the customer-facing Modern or Classic representations.
+```text
+classic.offpeak
+classic.peak
+```
 
-However, no inspected repository specification establishes a final exact `market.*` component namespace. Treat `market.base` as a conceptual label until an explicit market component catalog is approved.
+Classic exists to reproduce legacy customer semantics such as Peak/Offpeak while preserving the economics of the source model.
 
-Do not infer that every customer component must have a one-to-one market transaction.
+The projection must preserve total value:
+
+```text
+ClassicOffpeakValue + ClassicPeakValue
+= source economic value
+```
+
+A useful legacy projection rule already documented in the repository is:
+- Offpeak anchors to base price;
+- Peak receives the residual price required to preserve total value.
+
+That rule can remain useful even if the repository's older assumption that Modern itself is a projection is superseded.
+
+Classic projected prices are presentation/compatibility prices, not independent market transaction prices.
+
+## 5. Market representation — CURRENT DESIGN DECISION
+
+The working shorthand includes:
+
+```text
+market.base
+```
+
+and, where needed, other market-facing shapes such as peak blocks, profile/base-equivalent trades or synthetic structures.
+
+The Market source must be allowed to represent what is actually executable or committed externally.
+
+Do not infer that every Modern component must have a one-to-one Market transaction.
 
 Examples:
-- Volume Risk / V-term may affect settlement without having a matching external hedge.
-- 15m Profile may be shown to the customer as full monthly volume × Q-term while internally/externally the uplift is represented in base-equivalent hedge volume.
+- Volume Risk / V-term may affect customer settlement without a matching external hedge.
+- 15m Profile may be represented in Modern as a customer profile-risk component while Market uses extra base-equivalent hedge volume.
+- A customer-facing or Modern monthly structure may aggregate into different market blocks.
 
-## 7. Relationship to the Peak redesign — CURRENT DESIGN DIRECTION
+The exact final `market.*` namespace is still OPEN.
 
-The target business direction discussed later is simpler than the old Peak/Offpeak contract structure:
+## 6. Relationship to the three-layer architecture — CURRENT DESIGN DECISION
 
-- store one full monthly forecast volume;
-- use a customer-specific Peak Q-factor;
-- derive Peak as an uplift relative to the full base volume;
-- calculate/recalculate the Peak Q-factor from historical consumption at contract start and periodically thereafter;
-- retain Peak/Offpeak only as a legacy/customer projection where needed.
+The earlier broad architecture used the labels Market / Internal / Customer.
 
-This is consistent with the separation between canonical/internal economics and Classic customer presentation.
+The more concrete hedging model now refines this:
 
-The long-term intention is to move away from country-specific Peak/Offpeak semantics toward a more common Nordic peak definition, while preserving legacy projections during transition.
+- **Market source leg** = market-facing economic commitment.
+- **Modern source leg** = internal/customer-side economic commitment.
+- **Classic** = legacy compatibility projection.
 
-## 8. Relationship to 15m Profile — CURRENT DESIGN DIRECTION
+Customer reports can still have multiple views of Modern or Classic. Therefore "customer representation" is not necessarily synonymous with Classic.
+
+This distinction is important:
+- Modern may be the source even if the customer sees a simplified Modern view.
+- Classic is specifically a derived legacy view.
+
+## 7. Relationship to Peak redesign — CURRENT DESIGN DECISION
+
+Target Peak logic should be simpler than the old Peak/Offpeak contract structure:
+
+- one full monthly forecast volume;
+- one customer-specific Peak Q-factor;
+- Peak represented as uplift relative to the full base volume;
+- Peak Q-factor calculated at contract start and refreshed periodically from historical consumption;
+- Peak/Offpeak retained only as Classic projection where required.
+
+This strongly supports Modern as source and Classic as projection.
+
+Longer term, contracts should move toward a common Nordic peak definition rather than preserving country-specific Peak/Offpeak semantics as source data.
+
+## 8. Relationship to 15m Profile — CURRENT DESIGN DECISION
 
 For 15m Profile:
 
 - full monthly volume is covered by the base-price hedge;
-- extra profile exposure is `(Q-factor - 1) * monthly volume`, expressed in base-equivalent volume;
-- customer representation can remain `monthly volume × Q-term`.
+- extra profile exposure is `(Q-factor - 1) * monthly volume`, expressed in base-equivalent volume on the market/execution side;
+- Modern can represent the customer-side profile component using full monthly volume × Q-term;
+- Classic, if needed, is derived.
 
-This is a canonical example of why market/internal/customer representations should not be forced to look identical.
+If 15m Profile exists without Volume Risk, settlement can be understood as PF Flex with 0% volume tolerance: the profiled hedge applies to the covered volume, while all volume deviation remains variable/unhedged.
 
-If 15m Profile is sold without Volume Risk, settlement can be understood as PF Flex with 0% volume tolerance: the profiled hedge applies to the covered volume, while all volume deviation remains variable/unhedged.
+## 9. Naming caution: Baseload vs Sys/EPAD — CURRENT DESIGN DECISION / OPEN
 
-## 9. Naming caution: Baseload vs Sys/EPAD — CURRENT DESIGN DIRECTION / OPEN
-
-The word `Baseload` has been useful but can conflate two different dimensions:
+`Baseload` can conflate:
 
 - **temporal shape**: a flat/base block;
 - **price decomposition**: Sys versus EPAD.
 
-Current direction is therefore:
-
-- use Sys / EPAD where describing the internal price-hedge decomposition;
+Current direction:
+- use Sys / EPAD where describing price decomposition;
 - use base/peak/block terminology where describing temporal shape or market execution.
 
-Do not prematurely collapse these dimensions into a single component name.
+Therefore `modern.base` may conceptually contain Sys and EPAD dimensions rather than implying one undifferentiated price component.
 
-## 10. Decision discipline for future work
+## 10. Repository conflict with older prototype documentation — VERIFIED LEGACY/PROTOTYPE REPOSITORY BEHAVIOR
+
+The currently inspected repository docs include an older/prototype rule where:
+- canonical rows such as `base.sys`, `base.epad`, `peak.sys`, `peak.epad` are source-of-truth;
+- `modern.*` and `classic.*` are both read-only projections.
+
+That behavior is documented in:
+- `docs/hedging/modern_projected_model.md`;
+- `docs/hedging/canonical_component_model.md`;
+- `docs/hedging/classic_projection_price_rules.md`.
+
+The latest user design correction supersedes that assumption for the TARGET MODEL:
+
+```text
+TARGET:
+Modern = source
+Market = source
+Classic = projection
+```
+
+Do not silently rewrite prototype code or documentation merely from this memory note. When implementation is requested, create an explicit requirement/package to migrate the prototype from the older canonical/projection policy to the new two-source-leg policy.
+
+## 11. Decision discipline for future work
 
 When working from this note:
 
-- treat the canonical component files as authoritative for the current prototype semantics;
-- use Modern and Classic as projections unless a later explicit package changes that;
-- keep the three representation layers separate;
-- preserve value through transformations;
-- do not double-count Sys/EPAD or allocation rows as physical energy;
-- do not assume shorthand names such as `modern.base` or `market.base` are persisted schema names;
-- update this memory if later business decisions intentionally replace the current projection/storage policy.
+- treat Modern and Market as the two source representations in target design;
+- treat Classic as a projection only;
+- keep Modern and Market linked but structurally independent;
+- preserve value through all Classic transformations;
+- do not double-count Sys/EPAD or allocation/helper rows as physical energy;
+- do not assume shorthand names are the final persisted schema names;
+- distinguish target design from current prototype behavior;
+- update implementation docs/code only through an explicit requirement/change package.
