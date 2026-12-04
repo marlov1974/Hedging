@@ -14,6 +14,7 @@ Current durable memory set:
 - `06-risk-journal-and-events.md` — event/journal thinking, risk attribution, offer risk and netting.
 - `07-settlement-product-migration.md` — settlement, invoicing, PF Flex/PF Andel and component migration behavior.
 - `08-open-questions.md` — provisional decisions and unresolved design points.
+- `09-modern-classic-market-representations.md` — concrete Modern/Classic/Market naming, canonical-to-projection mapping, Peak/Offpeak projection rules and naming cautions.
 - `2026-06-23-canonical-hedging-model-session-summary.md` — older detailed session baseline; useful historical context but newer focused memory files take precedence where they differ.
 
 When bootstrapping a new session, read the focused numbered files before the older historical session summary.
