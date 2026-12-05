@@ -79,6 +79,13 @@ memory/05-b2b-product-components.md
 memory/06-risk-journal-and-events.md
 memory/07-settlement-product-migration.md
 memory/08-open-questions.md
+memory/09-modern-classic-market-representations.md
+memory/10-composable-customer-economics.md
+memory/11-monthly-positions-quarterly-settlement.md
+memory/12-eight-quarter-settlement-fixture.md
+memory/13-physical-delivery-imbalance-baseline.md
+memory/14-risk-premium-and-portfolio-risk-appetite.md
+memory/15-component-profit-centers-and-business-model.md
 memory/2026-06-23-canonical-hedging-model-session-summary.md
 memory/2026-09-07-resource-hedging-design-handover.md
 memory/bootstrap-manifest.json

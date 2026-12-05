@@ -13,7 +13,13 @@
     "requirements/README.md",
     "requirements/packages/P0001-bootstrap-cleanup.md",
     "memory/2026-06-23-canonical-hedging-model-session-summary.md",
-    "memory/2026-09-07-resource-hedging-design-handover.md"
+    "memory/2026-09-07-resource-hedging-design-handover.md",
+    "memory/10-composable-customer-economics.md",
+    "memory/11-monthly-positions-quarterly-settlement.md",
+    "memory/12-eight-quarter-settlement-fixture.md",
+    "memory/13-physical-delivery-imbalance-baseline.md",
+    "memory/14-risk-premium-and-portfolio-risk-appetite.md",
+    "memory/15-component-profit-centers-and-business-model.md"
   ],
-  "precedence": "Newer focused numbered memory files take precedence over the June historical snapshot. memory/09 explicitly reconciles the Modern/Classic shorthand with the inspected canonical and projected model specifications. The September handover adds resource-level placement and lifecycle decisions; unresolved intersections with existing component/settlement rules must be resolved explicitly before implementation."
+  "precedence": "Treat June as historical prototype baseline, September as resource/lifecycle handover, and memory/09 plus December 10–15 as newer target-design direction for the subjects they cover. Preserve actual existing implementation/package semantics until explicitly changed. Modern/Market source vs older Modern projection, monthly position/15m settlement, and unresolved coverage, cost and pricing rules require explicit reconciliation before implementation. Synthetic workbook fixture is not a contract specification."
 }
