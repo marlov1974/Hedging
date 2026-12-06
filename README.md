@@ -12,7 +12,7 @@ For every new AI/chat/Codex session working on this repository:
 2. Read `AGENTS.md`.
 3. Read `memory/bootstrap-manifest.json`.
 4. Read every file listed in the manifest `read_order`, in order.
-5. The manifest includes the June historical prototype baseline, September resource handover and December focused design memories 10–15. Distinguish implemented/prototype semantics from later target design; the December notes explicitly flag conflicts and open questions for a future package.
+5. The manifest includes the June historical prototype baseline, September resource handover and December focused design memories 10–21. Read 16–21 as the latest continuation on strategy, capability composition, value-normalised risk accounts, profile-risk decomposition, and the synthetic four-month fixture. Distinguish implemented/prototype semantics from later target design; conflicts and open questions require explicit reconciliation before a future implementation package.
 6. Read `REPOSITORY_FILES.md` as the tracked path index when file discovery is needed, when planning source/package inspection, or when a task may add, remove or move tracked files.
 7. Treat `REPOSITORY_FILES.md` as a catalog, not as a command to read every tracked file during ordinary bootstrap.
 8. Read the active package in `requirements/packages/` before editing.

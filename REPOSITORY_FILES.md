@@ -86,6 +86,12 @@ memory/12-eight-quarter-settlement-fixture.md
 memory/13-physical-delivery-imbalance-baseline.md
 memory/14-risk-premium-and-portfolio-risk-appetite.md
 memory/15-component-profit-centers-and-business-model.md
+memory/16-strategy-value-creation-and-portfolio-growth.md
+memory/17-core-macro-capabilities-and-synergies.md
+memory/18-value-normalised-risk-accounts-and-customer-views.md
+memory/19-profile-price-deviation-and-risk-lifecycle.md
+memory/20-four-month-parallel-universe-risk-account-fixture.md
+memory/21-integrated-design-handover-and-demo.md
 memory/2026-06-23-canonical-hedging-model-session-summary.md
 memory/2026-09-07-resource-hedging-design-handover.md
 memory/bootstrap-manifest.json

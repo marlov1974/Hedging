@@ -19,7 +19,13 @@
     "memory/12-eight-quarter-settlement-fixture.md",
     "memory/13-physical-delivery-imbalance-baseline.md",
     "memory/14-risk-premium-and-portfolio-risk-appetite.md",
-    "memory/15-component-profit-centers-and-business-model.md"
+    "memory/15-component-profit-centers-and-business-model.md",
+    "memory/16-strategy-value-creation-and-portfolio-growth.md",
+    "memory/17-core-macro-capabilities-and-synergies.md",
+    "memory/18-value-normalised-risk-accounts-and-customer-views.md",
+    "memory/19-profile-price-deviation-and-risk-lifecycle.md",
+    "memory/20-four-month-parallel-universe-risk-account-fixture.md",
+    "memory/21-integrated-design-handover-and-demo.md"
   ],
-  "precedence": "Treat June as historical prototype baseline, September as resource/lifecycle handover, and memory/09 plus December 10–15 as newer target-design direction for the subjects they cover. Preserve actual existing implementation/package semantics until explicitly changed. Modern/Market source vs older Modern projection, monthly position/15m settlement, and unresolved coverage, cost and pricing rules require explicit reconciliation before implementation. Synthetic workbook fixture is not a contract specification."
+  "precedence": "Treat June as historical prototype baseline and September as resource/lifecycle handover. December 10–15 retain background for composable economics, settlement, physical delivery, risk pricing and cost accountability. December 16–21 are the latest target-design continuation; 18/19/20 explicitly refine 09/11/12: Value Normalised is the conceptual customer source, Market is actual market source, Classic and Market Aligned are derived customer views; Peak protects the contracted coarse shape, Profile Price and Profile Deviation are separate, and the new synthetic fixture preserves per-interval booked values and risk-account P&L. 12 remains an older experimental fixture. Do not silently change existing package or code semantics (including P0038); reconcile open differences through a new implementation package. Capability composition and strategy are proposed design, not mandatory enterprise standards. All examples synthetic, not contract or pricing specifications."
 }

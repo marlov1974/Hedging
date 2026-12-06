@@ -33,3 +33,14 @@ Read after the earlier snapshots and resource handover. Latest target direction;
 - [15 — Component profit centers and business model](15-component-profit-centers-and-business-model.md): component contribution after production costs, value creation and customer acquisition as enabling capability.
 
 The December target direction supersedes older conceptual choices where explicitly stated, but does not automatically amend implementation requirements. In particular P0038 and older docs treat Modern as a derived view; 09/11 record the later target of Modern and Market as source legs with Classic as projection. Reconcile with the prototype through an explicit package before changing code.
+
+## Latest continuation: capability graph and value-normalised risk accounts (December 6, 2026)
+
+- [16 — Strategy, value creation and portfolio growth](16-strategy-value-creation-and-portfolio-growth.md): distinguish earning ability from market share, sales attribution from economic origin, and illustrate profit leverage.
+- [17 — Core/macro capabilities and synergies](17-core-macro-capabilities-and-synergies.md): stable core identities, macro = group, stakeholder maps, end-to-end flows, value and production relations, forecasting example.
+- [18 — Value-normalised risk accounts and customer views](18-value-normalised-risk-accounts-and-customer-views.md): economic responsibility boundaries, latest component chain, Classic / Market Aligned / Value Normalised, source legs and cash-flow equivalence.
+- [19 — Profile price, deviation and risk lifecycle](19-profile-price-deviation-and-risk-lifecycle.md): contracted Peak, detailed fixed-reference price shape, separately priced consumption shape risk, original/latest/last hedged/actual, forecast revision and residual, Q-delta attribution.
+- [20 — Four-month parallel-universe fixture](20-four-month-parallel-universe-risk-account-fixture.md): eight quarters per month, exact view equivalence, signed settlement and P&L, yearly product evolution and residual reversal. New controlled fixture, not a changed workbook.
+- [21 — Integrated design handover and demo](21-integrated-design-handover-and-demo.md): three interconnected workstreams, explicit supersession map, B2C journal connection, demo/test goals and remaining decisions.
+
+Important: the latest target names distinguish Market Aligned (former Modern customer presentation) from the actual Market source leg. Value Normalised is the conceptual customer source; Classic and Market Aligned are projections. Latest Peak means fixed agreed coarse shape, not actual band share; Profile is separated into Price and Deviation. Read 18–21 after 09/11/12; do not silently apply old fixture logic or rename code. Older memories are retained as historical design/implementation context.
