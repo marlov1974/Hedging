@@ -79,3 +79,19 @@ Therefore:
 - customer transaction != market order;
 - internal risk attribution != market instrument;
 - market execution can be netted while attribution remains detailed internally.
+
+## B2C continuation, 2026-12-08 to 2026-12-09
+
+### Early Churn Risk
+
+The design direction is to try one shared Early Churn Risk component and risk account for premature contract exits. Track the cause on each event and use it to analyse outcomes within the shared account. Withdrawal during the cooling-off period, relocation, death and early termination were discussed as example causes. The treatment of credit failure and other pre-delivery failures remains open.
+
+The proposed shared account owns the financial exposure that remains when the contract ends early. It can pool risk pricing and mitigation across causes and follow up P&L by cause. Eligibility, premium basis and the hedge or unwind policy still need to be specified.
+
+On a realised early exit, transfer the affected **remaining open positions** from the customer contract to Early Churn Risk at their open acquisition cost. Keep the original trades and the transfer event traceable. The standalone December experiment distinguished open acquisition cost from cumulative signed transaction value so the transfer carries the open position's cost basis and the previously realised result stays with its original owner. The exact cost-basis calculation and event-to-posting rules still need reconciliation with the canonical journal.
+
+### Offer Risk
+
+Keep Offer Risk separate from Early Churn Risk. It concerns uncertainty before the contract commitment. The earlier baseline above also discusses the price gap through execution of the post-contract hedge. The precise start and end events, and how to attribute any price movement between commitment and execution, still need to be specified. Forecast-based pre-contract hedges remain at Hedging Window level. Reconcile the transition to individual contracts so the same exposure is counted once.
+
+This continuation records the design direction recovered from the December discussion and the behaviour reported for a standalone experiment. The full lifecycle, reserve and posting model remains open, as described in [the integrated handover](21-integrated-design-handover-and-demo.md).
