@@ -39,9 +39,9 @@ Likewise, a `QFactorChanged` event should be attributed to Profile Risk even if 
 
 This avoids the common error of equating "what instrument was traded" with "what business risk caused the trade".
 
-## Offer risk
+## Offer risk — earlier baseline
 
-Offer risk is price risk between the accepted customer price and the actual post-contract hedge.
+The updated contract purchase and short-cover rules appear under [B2C Offer Risk](#offer-risk) below. The earlier baseline described price risk between the accepted customer price and the actual post-contract hedge.
 
 Baseline mitigation:
 
@@ -92,6 +92,12 @@ On a realised early exit, transfer the affected **remaining open positions** fro
 
 ### Offer Risk
 
-Keep Offer Risk separate from Early Churn Risk. It concerns uncertainty before the contract commitment. The earlier baseline above also discusses the price gap through execution of the post-contract hedge. The precise start and end events, and how to attribute any price movement between commitment and execution, still need to be specified. Forecast-based pre-contract hedges remain at Hedging Window level. Reconcile the transition to individual contracts so the same exposure is counted once.
+The sales forecast's Offer Risk portfolio buys in advance for expected sales in the Hedging Window. At the contract purchase event, the contract buys its entire required quantity internally from that portfolio at the applicable acquisition price. The price here is the contract's internal hedge cost. The rule applies even when the remaining pre-hedged quantity is zero or covers only part of the purchase.
+
+The internal sale reduces the portfolio position by the full quantity. A resulting short position is covered by an additional market purchase for the portfolio. Keep this purchase distinct from the original contract event and preserve the contract's booked quantity and price. The portfolio owns the residual offer risk while short and the price difference on cover. For a matched short quantity, its result on that cover equals the covered MWh multiplied by (internal sale price − market cover price), both prices in currency/MWh.
+
+Example for one delivery month: the portfolio pre-buys 80 MWh at 50 EUR/MWh. Contracts buy 100 MWh internally at 50, leaving the portfolio short 20 MWh. Buying 20 MWh in the market at 55 closes the position. The cover contributes −100 EUR to Offer Risk. The contracts retain an internal acquisition cost of 50 EUR/MWh for all 100 MWh. A cover at 45 would instead contribute +100 EUR.
+
+This 2026-12-11 clarification resolves who buys the shortfall and who owns its price effect. For implementation, the applicable acquisition-price reference must remain available when inventory is exhausted. The costing convention across different purchase prices, the contract event that locks the reference and the treatment of a window with no prior purchases are still open.
 
 This continuation records the design direction recovered from the December discussion and the behaviour reported for a standalone experiment. The full lifecycle, reserve and posting model remains open, as described in [the integrated handover](21-integrated-design-handover-and-demo.md).
