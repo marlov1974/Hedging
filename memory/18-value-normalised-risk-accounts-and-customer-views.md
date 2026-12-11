@@ -30,12 +30,21 @@ Risk accounts are analytical economic responsibility units (may be account/dimen
 | Profile Deviation | Consumption shape change from the original profile, with total protected month volume held constant. Own explicit risk premium. |
 | Volume | Change in total consumption volume at the agreed price basis; V-term risk premium. |
 | Volume Cap | Limits Volume's risk transfer, returns part of the risk to customer to make lower risk pricing possible. |
+| Discounting (Swedish: diskontering) | Exchanges the agreed schedule of monthly hedge prices for one unit price over the contract term on the covered volume. The retailer can source this service and charge its own additional premium. |
 | Currency | Separate FX exposure and economic adjustment, with display currency independent. |
 | Collective Imbalance | Baseline-based customer service charge and actual balancing performance. Separate hedge of the baseline charge for fixed-price offers. |
 
 Other distinct components/price components (fees, environment, flexibility, intraday etc.) remain as in 10 and 13. Sys and EPAD are independent price dimensions, not two physical volumes. Both may be traded separately; design of subsequent protection for mismatched scope remains open. Peak and detailed profile services are not split into customer Sys/EPAD subproducts merely because market hedges may be decomposed. Peak and Profile Price may themselves retain price-basis/hedge detail for traceability. Names are conceptual, exact storage codes OPEN.
 
 This refines 11–12: Peak in that workbook used actual band share; latest target Peak uses the profile agreed at the time of customer commitment. Earlier Profile is now split into Profile Price and Profile Deviation; old fixture remains a historical experiment, not the new specification. Profile Price building on Peak is the proposed standard chain, so it has a stable residual responsibility. If Peak is absent, whether to prohibit that combination or establish an equivalent underlying reference state remains a product decision; do not silently make Profile Price cover the full earlier risk. Full profile protection may be commercially bundled without the customer seeing separate components or doing several call-offs.
+
+## Contract-term price equalisation (diskontering)
+
+The monthly hedges retain their own booked prices. A customer can have full protection against profile and volume changes within each month and still face a different predetermined price in each month. Discounting transfers that remaining month-to-month price difference on a specified volume. It can also be defined on an agreed reference volume if the offer leaves actual usage deviations with the customer.
+
+Separate the original monthly price schedule, the provider's quoted level price and covered volume terms, and the extra retail premium. The quoted level price is an input at commitment. A forecast-weighted average may be a useful comparison, but does not establish the provider's quote. Keep the quote linked to the contract term and the price components it replaces.
+
+On matched terms, let the monthly booked price be M, the provider's level price F, the retailer's additional unit premium R and the eligible quantity Q. In the customer's monthly charge, add Q × (F − M) and Q × R to the already booked amount. The resulting price on that quantity is F + R. Volume and the existing monthly hedge trades are preserved. Reconcile the provider-side settlement separately. With identical prices, volumes and terms on both legs, the component earns Q × R before other costs. Differences in covered volume, early exit or settlement terms can leave a residual. Allocation of that residual and the provider's actual coverage remain to be specified.
 
 ## Three views of the same contractual shape
 
