@@ -84,7 +84,7 @@ Therefore:
 
 ### Early Churn Risk
 
-Two portfolio designs are under consideration for contract exits. The single-account proposal from the earlier discussion is one option. The portfolio structure remains open.
+Decision, 2026-12-11. Use two churn risk components with one risk account and portfolio per family. The single-portfolio alternative is superseded. The measures used to assess each component and the allocation of joint hedge results remain open.
 
 | Risk family in the working model | Causes to retain on each event | Exposure window |
 |---|---|---|
@@ -93,16 +93,19 @@ Two portfolio designs are under consideration for contract exits. The single-acc
 
 The two-week limit concerns eligibility for a new initial-family event. A realised exit within that window can transfer open positions for later delivery months. The two families can be active concurrently. Each realised exit is counted once, with its cause and the remaining affected positions.
 
-1. Keep two churn risk accounts with separate churn portfolios, one per family.
-2. Keep all causes in one churn risk account with one common churn portfolio.
+Retain each component's expected and realised exits, signed exposures and attributed transactions. The two books can contribute to one hedge decision for compatible delivery periods and price exposures. Applying thresholds or rounding separately before netting may change the external trade.
 
-Both designs must support learning by family and cause, and portfolio-level mitigation across compatible exposures. Record the eligible contract population, expected and realised exit volumes per delivery period and the financial impact attributable to each family. When hedges are shared, distinguish directly attributable exit outcomes from hedge results allocated by an explicit rule.
+**Proposed follow-up for discussion**
 
-Separate economic books can contribute signed needs to a common hedge decision. Whether to set targets, apply thresholds or round quantities independently can change the total hedge and trading costs even if the resulting orders are netted before execution. Compare the designs using the same cohorts, volumes, price paths and decision times. Compare both the consolidated residual exposure and trading costs.
+- Forecast quality by family and cause: compare the forecast recorded at the decision time with realised exits in counts and remaining MWh by delivery period. Include the eligible population and observe multiple completed cohorts. For lifetime risk, compare forecasts and observed exits over the same elapsed horizon.
+- Joint portfolio effect: show each signed residual position and their sum at the same time, for the same delivery and price exposure. Opposing residuals reduce the combined open volume. This offset is neither booked profit nor proof that a particular hedge was beneficial.
+- Contribution of a component's hedge: replay the same exits and prices with and without that hedge, retaining the family's underlying exits and holding the other hedge fixed. Compare the consolidated residual exposure over time, the result and execution costs. This benchmark answers a different question from whether the exit forecast was accurate.
 
-Synthetic illustration: 100 equal-volume contracts, each with a 0.5% exit probability over its initial window, have expected exits of 0.5 contract-equivalents. Outcomes of zero or one exit differ from this expectation by half a contract in opposite directions. A sequence of alternating outcomes is an example, not an assumption about the process. Real volume forecasts need the individual exit probabilities and remaining MWh by delivery period. The two portfolio structures can yield the same total position if they apply the same joint hedge decision.
+Directly attribute each exit and its transferred position to its risk family. A rule for assigning internal hedge volumes, prices and joint execution costs to the two books is still to be agreed. Booked results across the two accounts should reconcile to the consolidated result.
 
-On a realised early exit, transfer the affected **remaining open positions** from the customer contract to Early Churn Risk at their open acquisition cost. Keep the original trades and the transfer event traceable. The standalone December experiment distinguished open acquisition cost from cumulative signed transaction value so the transfer carries the open position's cost basis and the previously realised result stays with its original owner. The exact cost-basis calculation and event-to-posting rules still need reconciliation with the canonical journal.
+Synthetic illustration: 100 equal-volume contracts, each with a 0.5% exit probability over its initial window, have expected exits of 0.5 contract-equivalents. Outcomes of zero or one exit differ from this expectation by half a contract in opposite directions. A sequence of alternating outcomes is an example, not an assumption about the process. Real volume forecasts need the individual exit probabilities and remaining MWh by delivery period. The two books retain separate histories even when their hedge needs result in a single net order.
+
+On a realised early exit, transfer the affected **remaining open positions** from the customer contract to the churn account that owns the exit cause at their open acquisition cost. Keep the original trades and the transfer event traceable. The standalone December experiment distinguished open acquisition cost from cumulative signed transaction value so the transfer carries the open position's cost basis and the previously realised result stays with its original owner. The exact cost-basis calculation and event-to-posting rules still need reconciliation with the canonical journal.
 
 ### Offer Risk
 
