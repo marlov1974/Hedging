@@ -16,7 +16,7 @@ customer and market legs, and q-factor changes. Status: requirements only.
 
 ## Kravbild och täckning 2026-12-17
 
-De 27 verksamhetskraven nedan gäller målmodellen. De ändrar varken P0038 eller körbar kod. Bedömningen avser den version som finns i detta repo vid [2accf8e](https://github.com/marlov1974/Hedging/commit/2accf8e22e14bd86580a4e7a547dfa588b30af34). En separat lokal implementation ingår inte i bedömningen.
+De 29 verksamhetskraven nedan gäller målmodellen. De ändrar varken P0038 eller körbar kod. Bedömningen avser den version som finns i detta repo vid [2accf8e](https://github.com/marlov1974/Hedging/commit/2accf8e22e14bd86580a4e7a547dfa588b30af34). En separat lokal implementation ingår inte i bedömningen.
 
 **Kodstöd** betyder att den angivna funktionen finns i prototypen. **Delvis** betyder att en del går att demonstrera. **Design** betyder att det finns en beskriven lösning eller ett planerat test. **Öppet** betyder att en tillräcklig lösning inte har kunnat beläggas. Sista kolumnen anger vad som finns och vad som behöver verifieras.
 
@@ -51,7 +51,7 @@ De 27 verksamhetskraven nedan gäller målmodellen. De ändrar varken P0038 elle
 |---|---|---|
 | 16 | Priser ska kunna hämtas via API eller lämnas individuellt av ett handelsbord för ett större avrop. | Delvis. Pris-API finns. Koppla manuell offert och accepterat pris till rätt avrop. |
 | 17 | Kunden via portal eller app, en rådgivare för kunden eller en automatisk strategi över tid ska kunna initiera avrop. | Delvis. Avropsflöde finns. Verifiera aktör, mandat och strategi för samtliga vägar. |
-| 18 | Rådgivaren ska kunna få ett gemensamt pris, genomföra en marknadsaffär och fördela volymen mellan flera kunder enligt en nyckel. | Öppet. P0038 T01 gäller flera resurser hos en kund. Testa flera självständiga kundportföljer, avrundning och avstämning mot affären. |
+| 18 | Rådgivaren ska kunna få ett gemensamt pris, genomföra en marknadsaffär och fördela volymen mellan flera kunder enligt en nyckel. | Design enligt krav 28. P0038 T01 gäller flera resurser hos en kund. Testa flera självständiga kundportföljer, avrundning och avstämning mot affären. |
 | 19 | En referensportfölj ska byggas upp med simulerade affärer över tid och jämföras med kundportföljer för att mäta rådgivningens mervärde. | Öppet. Kör samma behov och tidshorisont med en förutbestämd strategi utan verkliga order. |
 | 20 | Riskpremien ska kunna styras av önskad andel år med positivt resultat per risk. Exempel på mål är 9 av 10 eller 14 av 15 år. | Design. Följ upp faktiskt antal vinstår och förlusternas storlek. Målet är statistiskt. |
 | 21 | Kunden ska kunna sälja av säkringar till noll nettovolym med bibehållen priseffekt per komponent från marknadspris och premie. | Delvis. Se [beslut om avyttring](#beslut-om-avyttring) och P0038 T11. Nuvarande månadsrapport saknar separat restbelopp, se kontroll nedan. |
@@ -66,6 +66,17 @@ De 27 verksamhetskraven nedan gäller målmodellen. De ändrar varken P0038 elle
 | 25 | För fastpris får ny Q-faktor, profil, prognos eller årsvolym inte ändra kundens avtalade pris. Leverantörens kompletterande handel för förändrat behov ska knytas till kontraktet även när leverantören bär kostnaden. | Design. Utöka P0038 T04 med avstämning från nettad affär till kontraktsbidrag och separat kostnadsansvar. |
 | 26 | Två familjer av churnrisk ska prognostiseras, prissättas, hanteras och följas upp separat. Kortsiktig omfattar ångerrätt och nekad kredit. Långsiktig omfattar dödsfall, flytt och andra lagliga grunder för förtida avslut. | Design. Kontrollera reserver och utfall för båda familjerna var för sig. |
 | 27 | Varje ekonomisk effekt för kund eller leverantör ska kunna spåras till utlösande händelse och de indata som faktiskt användes. Bevara originalresultat och bokför varje rättelse som ett separat spårbart delta. Historisk programlogik behöver inte sparas. | Delvis. Transaktioner finns. Verifiera frysta indata och flera rättelser mot senast gällande resultat. Syftet är rimlighetskontroll. |
+
+### Fördelning och extern portfölj
+
+| ID | Krav | Bedömning och kontroll |
+|---|---|---|
+| 28 | Matcha en genomförd affär från handelsdesken mot en fördelningsinstruktion via motpartens unika order-ID. Kontrollera effekt, pris och leveransperiod innan fördelning på leveransobjekt. | Design. Prova båda ankomstordningarna. Saknad matchning ska vänta, avvikande villkor ska utredas och dubbletter får aldrig ge dubbla avrop. |
+| 29 | Varje avrop som ska vidare till marknadsmotparten ska bära motpartens portfölj-ID. Aggregera kompatibla avrop per sådant ID och skicka respektive position till rätt extern portfölj. | Design. Stoppa avrop utan giltigt ID före aggregering. Kontrollera att skilda ID:n aldrig nettas mot varandra och att varje bidrag kan spåras. |
+
+**Fördelning (18, 28).** Via pris-API skapas avrop direkt per leveransobjekt, även vid ett gemensamt urval för flera kunder. För en gemensam baseload-affär från handelsdesken ska instruktionen innehålla order-ID, förväntade villkor, valda leveransobjekt, deras årsvolymer och andelar samt matchnings- och fördelningsstatus. Varje andel är objektets årsvolym delad med summan av valda årsvolymer. Bevara ursprungsaffären och underlaget så att senare prognoser inte ändrar fördelningen. Stäm av fördelad effekt och ekonomiskt resultat mot affären efter avrundning. En redan genomförd affär får inte skickas tillbaka som ny order.
+
+**Portföljval (05, 29).** Behåll avropen per leveransobjekt och summera internt per kundportfölj. Den externa portföljen kan vara kundunik för exempelvis en större företagskund eller kollektiv för exempelvis mindre företagskunder respektive privatkunder. Testa fyra kunder med identiska leveransvillkor. En har egen extern portfölj, två delar en företagsportfölj och en tillhör ett privatkundskollektiv. Förväntat utfall är fyra separata kundpositioner och tre externa positioner.
 
 ### Beslut om avyttring
 
