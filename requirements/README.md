@@ -67,6 +67,17 @@ De 29 verksamhetskraven nedan gäller målmodellen. De ändrar varken P0038 elle
 | 26 | Två familjer av churnrisk ska prognostiseras, prissättas, hanteras och följas upp separat. Kortsiktig omfattar ångerrätt och nekad kredit. Långsiktig omfattar dödsfall, flytt och andra lagliga grunder för förtida avslut. | Design. Kontrollera reserver och utfall för båda familjerna var för sig. |
 | 27 | Varje ekonomisk effekt för kund eller leverantör ska kunna spåras till utlösande händelse och de indata som faktiskt användes. Bevara originalresultat och bokför varje rättelse som ett separat spårbart delta. Historisk programlogik behöver inte sparas. | Delvis. Transaktioner finns. Verifiera frysta indata och flera rättelser mot senast gällande resultat. Syftet är rimlighetskontroll. |
 
+### Krav 25 – öppna frågor om Q-faktor och kompletteringsavrop
+
+**Diskussionsunderlag inför 18 december 2026.** Kundens fasta pris ligger kvar. Vid oförändrad månadsvolym kan säkringsbehovet i baseload-ekvivalenter ändras både när den förväntade prisbilden ändras och när förbrukningen väntas flytta mellan kvartar.
+
+**Förslag att pröva.** Räkna först om den ursprungliga profilen med den nya prisbilden. Särredovisa eventuell Peak-effekt och hänför återstående priseffekt till Profile Price. Byt sedan till den nya förbrukningsprofilen med samma prisbild. Det andra steget ger Profile Deviation och inkluderar då samspelet mellan pris och profil. Jämför det nya säkringsbehovet med faktisk säkrad position inför ett eventuellt avrop.
+
+1. Täcker dessa riskkomponenter hela förändringen? Ska samspelet fördelas på annat sätt?
+2. Om priseffekten är +5 MWh och profiländringen −5 MWh i baseload-ekvivalenter, hur ska riskkontona spegla förändringen när nettobehovet är oförändrat?
+3. När ska en ny beräkning leda till handel? Vilka gränser, mandat och regler för nettning gäller? Hur följer vi upp en medvetet öppen exponering?
+4. Vilket riskkonto bär resultatet av respektive kompletteringsavrop, och hur följer vi det tillbaka till leveransobjekt och kontrakt utan att påverka kundpriset?
+
 ### Fördelning och extern portfölj
 
 | ID | Krav | Bedömning och kontroll |
