@@ -54,7 +54,7 @@ De 27 verksamhetskraven nedan gäller målmodellen. De ändrar varken P0038 elle
 | 18 | Rådgivaren ska kunna få ett gemensamt pris, genomföra en marknadsaffär och fördela volymen mellan flera kunder enligt en nyckel. | Öppet. P0038 T01 gäller flera resurser hos en kund. Testa flera självständiga kundportföljer, avrundning och avstämning mot affären. |
 | 19 | En referensportfölj ska byggas upp med simulerade affärer över tid och jämföras med kundportföljer för att mäta rådgivningens mervärde. | Öppet. Kör samma behov och tidshorisont med en förutbestämd strategi utan verkliga order. |
 | 20 | Riskpremien ska kunna styras av önskad andel år med positivt resultat per risk. Exempel på mål är 9 av 10 eller 14 av 15 år. | Design. Följ upp faktiskt antal vinstår och förlusternas storlek. Målet är statistiskt. |
-| 21 | Kunden ska kunna sälja av säkringar till noll nettovolym med bibehållen priseffekt per komponent från marknadspris och premie. | Delvis. P0038 T11 beskriver målet. Nuvarande månadsrapport saknar separat restbelopp, se kontroll nedan. |
+| 21 | Kunden ska kunna sälja av säkringar till noll nettovolym med bibehållen priseffekt per komponent från marknadspris och premie. | Delvis. Se [beslut om avyttring](#beslut-om-avyttring) och P0038 T11. Nuvarande månadsrapport saknar separat restbelopp, se kontroll nedan. |
 
 ### Kontrakt, hedgingfönster och historik
 
@@ -66,6 +66,34 @@ De 27 verksamhetskraven nedan gäller målmodellen. De ändrar varken P0038 elle
 | 25 | För fastpris får ny Q-faktor, profil, prognos eller årsvolym inte ändra kundens avtalade pris. Leverantörens kompletterande handel för förändrat behov ska knytas till kontraktet även när leverantören bär kostnaden. | Design. Utöka P0038 T04 med avstämning från nettad affär till kontraktsbidrag och separat kostnadsansvar. |
 | 26 | Två familjer av churnrisk ska prognostiseras, prissättas, hanteras och följas upp separat. Kortsiktig omfattar ångerrätt och nekad kredit. Långsiktig omfattar dödsfall, flytt och andra lagliga grunder för förtida avslut. | Design. Kontrollera reserver och utfall för båda familjerna var för sig. |
 | 27 | Varje ekonomisk effekt för kund eller leverantör ska kunna spåras till utlösande händelse och de indata som faktiskt användes. Bevara originalresultat och bokför varje rättelse som ett separat spårbart delta. Historisk programlogik behöver inte sparas. | Delvis. Transaktioner finns. Verifiera frysta indata och flera rättelser mot senast gällande resultat. Syftet är rimlighetskontroll. |
+
+### Beslut om avyttring
+
+Krav 21, beslutat 2026-12-17. Detta preciserar målbilden för P0038 T11. Implementering och verifiering återstår.
+
+**Underliggande position.** Följ kvarvarande volym, kvarvarande anskaffningsvärde och ackumulerat realiserat handelsresultat separat. Beräkna dem i affärsordning per kontrakt, komponent och leveransperiod med samma valuta, enhet och prisreferens. Bevara varje avrop som en egen transaktion med signerad volym, avtalat pris, signerat belopp, transaktions-ID och initierande händelse-ID. Köp ger positiv volym och försäljning negativ. Samma princip gäller för marknadsben och för riskpremier som får säljas tillbaka enligt produktvillkoren.
+
+- Vid köp ökar anskaffningsvärdet med köpbeloppet. Beräkna det nya vägda anskaffningspriset på den öppna volymen. Tidigare realiserat resultat ligger kvar separat.
+- Vid avyttring av en lång position minskar anskaffningsvärdet med såld kvantitet gånger det vägda anskaffningspriset omedelbart före försäljningen. Realiserat resultat ökar med såld kvantitet gånger skillnaden mellan försäljningspris och detta anskaffningspris. Såld kvantitet anges här som ett positivt tal. Vinst är positiv och förlust negativ.
+- När hela positionen säljs blir volym och kvarvarande anskaffningsvärde noll. Resultatet ligger kvar på ursprunglig komponent och leveransperiod för avräkning även utan öppen volym. Ett nytt köp börjar då med sitt eget anskaffningspris.
+- Nettobeloppet är summan av signerade transaktionsbelopp och ska motsvara kvarvarande anskaffningsvärde minus realiserat resultat. Avräkningen ska ta med resultatet exakt en gång. Ett negativt nettobelopp är ett tillgodohavande för kunden.
+
+**Kundvy.** Visa anskaffningspris och realiserat resultat separat. Kunden ska även kunna se effektivt nettopris som nettobelopp delat med kvarvarande volym. Vid nollvolym visas beloppet och ett streck för priserna. Det effektiva priset används aldrig som anskaffningspris för nästa affär.
+
+**Acceptansexempel.** Varje rad bygger vidare på föregående rad. Volymer anges i MWh, priser i kr/MWh och belopp i kr.
+
+| Affär | Volym kvar | Anskaffningspris | Anskaffningsvärde | Realiserat resultat hittills | Nettobelopp | Effektivt pris |
+|---|---:|---:|---:|---:|---:|---:|
+| Köp 100 à 500 | 100 | 500 | 50 000 | 0 | 50 000 | 500 |
+| Köp 100 à 600 | 200 | 550 | 110 000 | 0 | 110 000 | 550 |
+| Sälj 150 à 700 | 50 | 550 | 27 500 | 22 500 | 5 000 | 100 |
+| Köp 50 à 600 | 100 | 575 | 57 500 | 22 500 | 35 000 | 350 |
+| Sälj 100 à 650 | 0 | – | 0 | 30 000 | −30 000 | – |
+| Köp 100 à 580 | 100 | 580 | 58 000 | 30 000 | 28 000 | 280 |
+
+Separat förlustfall för en återförsäljningsbar premie. Köp 100 MWh à 35 och sälj 100 MWh à 20. Vid nollvolym återstår ett realiserat resultat på −1 500 kr och ett nettobelopp på 1 500 kr.
+
+Beslutet gäller avyttring ned till noll. Hur en affär som passerar noll ska delas upp samt hur beloppet fördelas över kvartarna är fortsatt öppet.
 
 ### Kontroller att prioritera
 
